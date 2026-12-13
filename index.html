@@ -142,4 +142,17 @@ main#app[data-screen=login]{max-width:420px;padding:calc(12px + env(safe-area-in
  .loopy-dashboard .metrics strong{font-size:34px}
 }
 
+
+/* V1.4: simplify top bar on non-home tabs and tighten spacing */
+.apphead{align-items:center}
+.apphead .loopy-brand{min-width:34px;flex:1}
+.apphead .loopy-brand img{display:block}
+@media (min-width:960px){
+  main#app[data-screen="일정"] > .apphead,
+  main#app[data-screen="할 일"] > .apphead,
+  main#app[data-screen="명함"] > .apphead,
+  main#app[data-screen="더보기"] > .apphead,
+  main#app[data-screen="detail"] > .apphead{margin-bottom:10px}
+}
+
 </style><main id="app"></main><nav id="nav" hidden></nav><script src="market.js"></script><script src="app.js"></script></html>

@@ -18,3 +18,5 @@ V1.1 업데이트: 캐릭터 4종 재제작 및 7개 기존 이미지 교체, �
 V1.2: Responsive desktop/tablet layout added.
 
 V1.3: balanced PC dashboard and compact navigation; local data unchanged.
+
+V1.4: Header text removed on non-home tabs. Added GitHub Actions workflow in .github/workflows for market data updates.
