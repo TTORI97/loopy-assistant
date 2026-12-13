@@ -75,69 +75,71 @@ main#app[data-screen=login]{max-width:420px;padding:calc(12px + env(safe-area-in
 .memo-mascot{width:106px;max-width:75%;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:right bottom;image-rendering:auto;flex-shrink:0;filter:none}
 @media(max-width:360px){.loopy-dashboard .welcome img.home-mascot{height:135px;max-width:145px}.memo-mascot{width:90px}}
 
-/* Loopy V1.2: responsive desktop/tablet layout (mobile preserved) */
+/* Loopy V1.3: balanced desktop layout; phone styles remain unchanged. */
 @media (min-width:700px) and (max-width:959px){
-  main#app{max-width:920px;padding-inline:22px}
-  .toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .cardline{height:100%}
-  .loopy-widgets{grid-template-columns:1fr 1fr}
+ main#app{max-width:920px;padding-inline:22px}
+ .toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .cardline{height:100%}
+ .loopy-widgets{grid-template-columns:1fr 1fr}
 }
 @media (min-width:960px){
-  body{overflow-y:scroll}
-  nav{position:fixed;left:20px;top:20px;bottom:20px;right:auto;width:92px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:12px 10px;gap:8px;border:1px solid var(--line);border-radius:28px;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-  nav button{max-width:none;width:100%;min-height:74px;padding:10px 4px;display:grid;gap:6px}
-  nav button span{font-size:13px;line-height:1.15}
-
-  main#app{max-width:1320px;margin:0 auto 0 120px;padding:28px 28px 40px calc(28px + env(safe-area-inset-left));}
-  main#app[data-screen="detail"]{max-width:980px}
-  main#app[data-screen="login"]{max-width:1120px;min-height:100dvh;margin-left:120px;padding:36px 34px 36px calc(34px + env(safe-area-inset-left));display:grid;grid-template-columns:minmax(380px,1.02fr) minmax(360px,.98fr);gap:32px;align-items:center}
-  main#app[data-screen="login"] .hero{padding-right:10px}
-  main#app[data-screen="login"] .hero:not(.welcome) h1{font-size:clamp(46px,5vw,62px)}
-  main#app[data-screen="login"] .hero:not(.welcome) p{font-size:17px}
-  main#app[data-screen="login"] .login-mascot{width:90%!important;max-width:390px!important;max-height:290px!important;margin-top:12px!important}
-  main#app[data-screen="login"] .loginpanel{margin-top:0;max-width:440px;justify-self:end;width:100%}
-
-  .greeting{max-width:500px;left:50%;right:auto;transform:translateX(-50%);border-radius:28px}
-
-  main#app[data-screen="홈"]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}
-  main#app[data-screen="홈"] > .apphead{grid-column:1 / -1;margin-bottom:-2px}
-  main#app[data-screen="홈"] > .loopy-dashboard{grid-column:1 / span 7;margin:0;min-height:100%}
-  main#app[data-screen="홈"] > .loopy-widgets{grid-column:8 / -1;display:grid;grid-template-columns:1fr;gap:10px;margin:0;align-self:stretch}
-  main#app[data-screen="홈"] > section{margin:0}
-  main#app[data-screen="홈"] > section:nth-of-type(1){grid-column:1 / span 7}
-  main#app[data-screen="홈"] > section:nth-of-type(2){grid-column:8 / -1}
-  main#app[data-screen="홈"] > section:nth-of-type(3){grid-column:1 / span 6}
-  main#app[data-screen="홈"] > section:nth-of-type(4){grid-column:7 / -1}
-
-  .loopy-dashboard{padding:0 10px 12px}
-  .loopy-dashboard .welcome{min-height:210px!important;padding:18px 16px 10px!important;gap:12px}
-  .loopy-dashboard .welcome h2{font-size:clamp(24px,2.2vw,33px)}
-  .loopy-dashboard .welcome p{font-size:14px;max-width:36ch}
-  .loopy-dashboard .welcome img.home-mascot{width:40%;height:220px;max-width:none}
-  .loopy-dashboard .metrics{gap:10px}
-  .loopy-dashboard .metrics .metric{padding:13px 8px 12px}
-  .loopy-dashboard .metrics strong{font-size:30px}
-
-  .loopy-widgets h2{font-size:16px}
-  .loopy-widgets .market-grid{gap:6px}
-  .memo-preview{min-height:245px}
-  .memo-mascot{width:120px;max-width:55%}
-
-  main#app[data-screen="일정"],
-  main#app[data-screen="할 일"],
-  main#app[data-screen="명함"],
-  main#app[data-screen="더보기"]{max-width:1180px}
-
-  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .cardline{height:100%;margin:0}
-  .toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .toolgrid button{min-height:116px}
-  .calendar.week{gap:6px}
-  .calendar.week button{min-height:48px}
-
-  section{padding:16px 16px 18px}
-  .entry{padding:12px 0}
+ body:has(#nav:not([hidden])){padding-left:138px}
+ #nav{position:fixed;left:20px;top:24px;bottom:24px;right:auto;width:104px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px;padding:12px 8px;border:1px solid var(--line);border-radius:24px;overflow:auto}
+ #nav button{flex:0 0 66px;min-height:66px;max-width:none;width:100%;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+ #nav button span{font-size:13px;line-height:1.2}
+ main#app{width:100%;max-width:1800px;margin:0 auto;padding:24px clamp(20px,2vw,38px) 36px;min-width:0}
+ main#app[data-screen=detail]{max-width:1050px}
+ main#app[data-screen=login]{width:100%;max-width:1050px;margin:0 auto;padding:32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;min-height:100dvh}
+ main#app[data-screen=login] .hero:not(.welcome) h1{font-size:52px}
+ main#app[data-screen=login] .login-mascot{width:90%!important;max-width:360px!important;max-height:285px!important}
+ main#app[data-screen=login] .loginpanel{width:100%;max-width:440px;justify-self:center}
+ main#app[data-screen="홈"]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start;align-content:start}
+ main#app[data-screen="홈"] > .apphead{grid-column:1/-1;margin:0;min-height:42px}
+ main#app[data-screen="홈"] > .loopy-dashboard{grid-column:1/-1;margin:0;padding:10px 16px 14px;min-height:0;align-self:start;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:16px}
+ .loopy-dashboard .welcome{min-height:0!important;margin:0;padding:4px 8px!important;gap:10px;background:transparent!important}
+ .loopy-dashboard .welcome-copy{min-width:0;flex:1}
+ .loopy-dashboard .welcome h2{font-size:clamp(23px,1.85vw,33px);overflow-wrap:anywhere}
+ .loopy-dashboard .welcome p{font-size:13px}
+ .loopy-dashboard .welcome img.home-mascot{flex:0 0 37%;width:37%;height:164px;max-width:220px;object-fit:contain!important}
+ .loopy-dashboard .metrics{margin:0;gap:8px;min-width:0}
+ .loopy-dashboard .metrics .metric{min-width:0;padding:15px 5px;box-shadow:0 2px 7px var(--l-shadow)}
+ .loopy-dashboard .metrics strong{font-size:29px}
+ .metric span{white-space:normal;font-size:11px}
+ main#app[data-screen="홈"] > .loopy-widgets{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;align-items:stretch}
+ .loopy-widgets section{min-width:0;padding:15px 16px}
+ .loopy-widgets h2{font-size:17px}
+ .loopy-widgets .market-tile{padding:8px 10px!important}
+ .loopy-widgets .market-tile strong{font-size:15px}
+ .loopy-widgets .market-tile small,.loopy-widgets .market-tile span{font-size:11px}
+ .loopy-widgets #marketHome>small{font-size:10px}
+ .memo-preview{min-height:0}
+ .memo-preview .memo-row,.memo-preview .memo-empty{font-size:14px}
+ .memo-mascot{width:110px;max-width:40%;margin-top:auto;max-height:108px}
+ main#app[data-screen="홈"] > section{grid-column:span 6;margin:0;min-width:0}
+ main#app[data-screen="홈"] > section:nth-of-type(1){grid-column:1/-1}
+ main#app[data-screen="홈"] > section:nth-of-type(4){grid-column:1/-1}
+ main#app[data-screen="홈"] > section:has(.home-entry){min-height:0}
+ main#app[data-screen="홈"] > section:nth-of-type(2),main#app[data-screen="홈"] > section:nth-of-type(3){align-self:stretch}
+ .calendar.week{gap:6px}
+ .calendar.week button{min-height:44px}
+ .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+ .cardline{height:100%;margin:0;min-width:0}
+ .toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .toolgrid button{min-height:106px}
+ section{padding:16px}
+ .entry{padding:12px 0}
+}
+@media(min-width:1320px){
+ main#app[data-screen="홈"] > .loopy-dashboard{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ main#app[data-screen="홈"] > .loopy-widgets{grid-column:1/span 8;grid-row:3/span 2;grid-template-columns:1fr 1fr;align-self:stretch}
+ main#app[data-screen="홈"] > section:nth-of-type(1){grid-column:9/-1;grid-row:3;align-self:start}
+ main#app[data-screen="홈"] > section:nth-of-type(2){grid-column:9/-1;grid-row:4;align-self:stretch}
+ main#app[data-screen="홈"] > section:nth-of-type(3){grid-column:1/span 6;grid-row:5}
+ main#app[data-screen="홈"] > section:nth-of-type(4){grid-column:7/-1;grid-row:5;align-self:stretch}
+ .loopy-dashboard .welcome img.home-mascot{height:180px}
+ .loopy-dashboard .metrics .metric{padding:20px 8px}
+ .loopy-dashboard .metrics strong{font-size:34px}
 }
 
 </style><main id="app"></main><nav id="nav" hidden></nav><script src="market.js"></script><script src="app.js"></script></html>
