@@ -74,4 +74,70 @@ main#app[data-screen=login]{max-width:420px;padding:calc(12px + env(safe-area-in
 .login-mascot,.greeting img{object-fit:contain!important;aspect-ratio:auto!important;image-rendering:auto;max-width:100%}
 .memo-mascot{width:106px;max-width:75%;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:right bottom;image-rendering:auto;flex-shrink:0;filter:none}
 @media(max-width:360px){.loopy-dashboard .welcome img.home-mascot{height:135px;max-width:145px}.memo-mascot{width:90px}}
+
+/* Loopy V1.2: responsive desktop/tablet layout (mobile preserved) */
+@media (min-width:700px) and (max-width:959px){
+  main#app{max-width:920px;padding-inline:22px}
+  .toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cardline{height:100%}
+  .loopy-widgets{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  body{overflow-y:scroll}
+  nav{position:fixed;left:20px;top:20px;bottom:20px;right:auto;width:92px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:12px 10px;gap:8px;border:1px solid var(--line);border-radius:28px;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  nav button{max-width:none;width:100%;min-height:74px;padding:10px 4px;display:grid;gap:6px}
+  nav button span{font-size:13px;line-height:1.15}
+
+  main#app{max-width:1320px;margin:0 auto 0 120px;padding:28px 28px 40px calc(28px + env(safe-area-inset-left));}
+  main#app[data-screen="detail"]{max-width:980px}
+  main#app[data-screen="login"]{max-width:1120px;min-height:100dvh;margin-left:120px;padding:36px 34px 36px calc(34px + env(safe-area-inset-left));display:grid;grid-template-columns:minmax(380px,1.02fr) minmax(360px,.98fr);gap:32px;align-items:center}
+  main#app[data-screen="login"] .hero{padding-right:10px}
+  main#app[data-screen="login"] .hero:not(.welcome) h1{font-size:clamp(46px,5vw,62px)}
+  main#app[data-screen="login"] .hero:not(.welcome) p{font-size:17px}
+  main#app[data-screen="login"] .login-mascot{width:90%!important;max-width:390px!important;max-height:290px!important;margin-top:12px!important}
+  main#app[data-screen="login"] .loginpanel{margin-top:0;max-width:440px;justify-self:end;width:100%}
+
+  .greeting{max-width:500px;left:50%;right:auto;transform:translateX(-50%);border-radius:28px}
+
+  main#app[data-screen="홈"]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}
+  main#app[data-screen="홈"] > .apphead{grid-column:1 / -1;margin-bottom:-2px}
+  main#app[data-screen="홈"] > .loopy-dashboard{grid-column:1 / span 7;margin:0;min-height:100%}
+  main#app[data-screen="홈"] > .loopy-widgets{grid-column:8 / -1;display:grid;grid-template-columns:1fr;gap:10px;margin:0;align-self:stretch}
+  main#app[data-screen="홈"] > section{margin:0}
+  main#app[data-screen="홈"] > section:nth-of-type(1){grid-column:1 / span 7}
+  main#app[data-screen="홈"] > section:nth-of-type(2){grid-column:8 / -1}
+  main#app[data-screen="홈"] > section:nth-of-type(3){grid-column:1 / span 6}
+  main#app[data-screen="홈"] > section:nth-of-type(4){grid-column:7 / -1}
+
+  .loopy-dashboard{padding:0 10px 12px}
+  .loopy-dashboard .welcome{min-height:210px!important;padding:18px 16px 10px!important;gap:12px}
+  .loopy-dashboard .welcome h2{font-size:clamp(24px,2.2vw,33px)}
+  .loopy-dashboard .welcome p{font-size:14px;max-width:36ch}
+  .loopy-dashboard .welcome img.home-mascot{width:40%;height:220px;max-width:none}
+  .loopy-dashboard .metrics{gap:10px}
+  .loopy-dashboard .metrics .metric{padding:13px 8px 12px}
+  .loopy-dashboard .metrics strong{font-size:30px}
+
+  .loopy-widgets h2{font-size:16px}
+  .loopy-widgets .market-grid{gap:6px}
+  .memo-preview{min-height:245px}
+  .memo-mascot{width:120px;max-width:55%}
+
+  main#app[data-screen="일정"],
+  main#app[data-screen="할 일"],
+  main#app[data-screen="명함"],
+  main#app[data-screen="더보기"]{max-width:1180px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .cardline{height:100%;margin:0}
+  .toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .toolgrid button{min-height:116px}
+  .calendar.week{gap:6px}
+  .calendar.week button{min-height:48px}
+
+  section{padding:16px 16px 18px}
+  .entry{padding:12px 0}
+}
+
 </style><main id="app"></main><nav id="nav" hidden></nav><script src="market.js"></script><script src="app.js"></script></html>
